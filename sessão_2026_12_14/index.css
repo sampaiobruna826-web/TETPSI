@@ -1,0 +1,29 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+.bandeira {
+    display: flex;
+    width: 150px;
+    height: 100px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+}
+.faixa {
+    flex: 1;
+    height: 100%;
+}
+.azul {
+    background-color: #002654;
+}
+.branca {
+    background-color: #FFFFFF;
+}
+.vermelha {
+    background-color: #ED2939;
+}
