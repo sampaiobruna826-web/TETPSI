@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Grande Plano | Jornal de Cinema</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f5f0e6;
+            color: #222;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 30px 15px 20px;
+            border-bottom: 4px double #222;
+            max-width: 1100px;
+            margin: auto;
+        }
+        header p {
+            color: #a52a2a;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font: bold 12px Arial, sans-serif;
+        }
+        header h1 {
+            font-size: clamp(42px, 8vw, 75px);
+            letter-spacing: -3px;
+            margin: 10px 0;
+        }
+        header .subtitle {
+            color: #666;
+            font-style: italic;
+            letter-spacing: 0;
+            text-transform: none;
+            font: italic 16px Georgia, serif;
+        }
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            border-bottom: 2px solid #222;
+        }
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font: bold 13px Arial, sans-serif;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            color: #a52a2a;
+        }
+        main {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+        .date {
+            text-align: center;
+            color: #777;
+            font: 12px Arial, sans-serif;
+            margin-bottom: 25px;
+        }
+        .breaking {
+            background: #a52a2a;
+            color: white;
+            padding: 10px 15px;
+            font: bold 13px Arial, sans-serif;
+            margin-bottom: 25px;
+        }
+        .principal {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 30px;
+            border-bottom: 1px solid #bbb;
+            padding-bottom: 30px;
+        }
+        .imagem-principal {
+            min-height: 280px;
+            background: linear-gradient(
+                135deg,
+                #151b30,
+                #6c3540,
+                #d6a56c
+            );
+            display: flex;
+            align-items: end;
+            padding: 20px;
+            color: white;
+            font: bold 14px Arial, sans-serif;
+        }
+        .categoria {
+            color: #a52a2a;
+            font: bold 12px Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+        h2 {
+            font-size: 32px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        h3 {
+            font-size: 21px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+        .descricao {
+            color: #555;
+            font-size: 17px;
+        }
+        .autor {
+            margin-top: 15px;
+            color: #777;
+            font: 11px Arial, sans-serif;
+            text-transform: uppercase;
+        }
+        .secundarias article {
+            border-bottom: 1px solid #ccc;
+            padding: 0 0 18px;
+            margin-bottom: 18px;
+        }
+        .titulo-seccao {
+            margin: 35px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #222;
+            font-size: 28px;
+        }
+        .filmes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .filme {
+            border-bottom: 1px solid #bbb;
+            padding-bottom: 20px;
+        }
+        .cartaz {
+            height: 190px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            padding: 15px;
+            color: white;
+            text-align: center;
+            font: bold 14px Arial, sans-serif;
+            letter-spacing: 2px;
+        }
+        .cartaz-1 {
+            background: linear-gradient(160deg, #142d42, #577d87, #c3ad8b);
+        }
+        .cartaz-2 {
+            background: linear-gradient(160deg, #32233e, #a34f49, #e6b56c);
+        }
+        .cartaz-3 {
+            background: linear-gradient(160deg, #173326, #59835b, #d0c28a);
+        }
+        .criticas-agenda {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 30px;
+            margin-top: 35px;
+        }
+        .critica {
+            padding: 15px 0;
+            border-bottom: 1px solid #ccc;
+        }
+        .nota {
+            color: #a52a2a;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .agenda {
+            background: #e8dfd0;
+            padding: 22px;
+        }
+        .agenda ul {
+            padding-left: 20px;
+        }
+        .agenda li {
+            margin: 15px 0;
+        }
+        .newsletter {
+            background: #222;
+            color: white;
+            padding: 25px;
+            margin: 35px 0;
+            text-align: center;
+        }
+        .newsletter h2 {
+            font-size: 25px;
+        }
+        .newsletter p {
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+        .newsletter button {
+            background: #a52a2a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .newsletter button:hover {
+            background: #812020;
+        }
+        footer {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px 20px;
+            border-top: 4px double #222;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #777;
+            font: 12px Arial, sans-serif;
+        }
+        @media (max-width: 700px) {
+            .principal,
+            .filmes,
+            .criticas-agenda {
+                grid-template-columns: 1fr;
+            }
+
+        .imagem-principal {
+            min-height: 220px;
+        }
+
+        .filmes {
+            gap: 20px;
+        }
+
+        .cartaz {
+            height: 220px;
+        }
+
+        nav {
+            gap: 15px;
+        }
+
+        footer {
+            flex-direction: column;
+        }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <p>Jornal independente de cinema</p>
+        <h1>O Grande Plano</h1>
+        <p class="subtitle">
+            As histórias, as estrelas e os filmes que marcam o nosso tempo.
+        </p>
+    </header>
+    <nav>
+        <a href="#inicio">Destaque</a>
+        <a href="#estreias">Estreias</a>
+        <a href="#criticas">Críticas</a>
+        <a href="#agenda">Agenda</a>
+    </nav>
+    <main id="inicio">
+        <p class="date" id="data"></p>
+        <div class="breaking">
+            ÚLTIMA HORA — O mundo do cinema continua a surpreender os espectadores.
+        </div>
+        <section class="principal">
+            <article>
+                <div class="imagem-principal">
+                    ESPECIAL DE CINEMA
+                </div>
+
+                <p class="categoria">Notícia principal</p>
+
+                <h2>O cinema prepara-se para um futuro cheio de histórias inesquecíveis</h2>
+
+                <p class="descricao">
+                    Da ficção científica à animação, a indústria cinematográfica
+                    continua a explorar novos mundos, personagens e formas de
+                    contar histórias que conquistam públicos de todas as idades.
+                </p>
+
+                <p class="autor">Por Redação | Reportagem especial</p>
+            </article>
+            <div class="secundarias">
+                <article>
+                    <p class="categoria">Hollywood</p>
+                    <h3>Os grandes estúdios apostam em novas aventuras</h3>
+                    <p>
+                        Os universos cinematográficos continuam a despertar
+                        a curiosidade dos fãs e a gerar conversas nas redes sociais.
+                    </p>
+                </article>
+                <article>
+                    <p class="categoria">Tendências</p>
+                    <h3>O cinema independente ganha espaço</h3>
+                    <p>
+                        Realizadores independentes apresentam histórias originais
+                        e mostram que não são necessários grandes orçamentos
+                        para criar filmes memoráveis.
+                    </p>
+                </article>
+                <article>
+                    <p class="categoria">Tecnologia</p>
+                    <h3>Os efeitos visuais transformam o grande ecrã</h3>
+                    <p>
+                        As novas ferramentas digitais permitem criar cenários
+                        extraordinários e experiências visuais cada vez mais
+                        envolventes.
+                    </p>
+                </article>
+            </div>
+        </section>
+        <section id="estreias">
+            <h2 class="titulo-seccao">Estreias em destaque</h2>
+            <div class="filmes">
+                <article class="filme">
+                    <div class="cartaz cartaz-1">
+                        FICÇÃO CIENTÍFICA
+                    </div>
+                    <p class="categoria">Aventura</p>
+                    <h3>Além das Estrelas</h3>
+                    <p>
+                        Uma equipa de exploradores parte numa viagem pelo espaço
+                        para descobrir um planeta desconhecido e desvendar
+                        os segredos do universo.
+                    </p>
+                    <p class="autor">Filme fictício · Sinopse ilustrativa</p>
+                </article>
+                <article class="filme">
+                    <div class="cartaz cartaz-2">
+                        DRAMA
+                    </div>
+                    <p class="categoria">Drama</p>
+                    <h3>Memórias de Verão</h3>
+                    <p>
+                        Um reencontro inesperado leva uma família a recordar
+                        o passado e a descobrir aquilo que realmente importa.
+                    </p>
+                    <p class="autor">Filme fictício · Sinopse ilustrativa</p>
+                </article>
+                <article class="filme">
+                    <div class="cartaz cartaz-3">
+                        ANIMAÇÃO
+                    </div>
+                    <p class="categoria">Família</p>
+                    <h3>O Reino Escondido</h3>
+                    <p>
+                        Dois amigos embarcam numa aventura mágica para salvar
+                        uma floresta encantada e os seus habitantes.
+                    </p>
+                    <p class="autor">Filme fictício · Sinopse ilustrativa</p>
+                </article>
+            </div>
+        </section>
+        <div class="criticas-agenda">
+            <section id="criticas">
+                <h2 class="titulo-seccao">Críticas de cinema</h2>
+                <article class="critica">
+                    <p>
+                        <span class="nota">8/10</span>
+                        <strong>Além das Estrelas</strong>
+                    </p>
+                    <p>
+                        Uma aventura imaginativa, com espaço para emoção,
+                        mistério e grandes descobertas.
+                    </p>
+                </article>
+                <article class="critica">
+                    <p>
+                        <span class="nota">7/10</span>
+                        <strong>Memórias de Verão</strong>
+                    </p>
+                    <p>
+                        Uma história emotiva sobre família, amizade
+                        e a importância das recordações.
+                    </p>
+                </article>
+                <article class="critica">
+                    <p>
+                        <span class="nota">9/10</span>
+                        <strong>O Reino Escondido</strong>
+                    </p>
+                    <p>
+                        Uma aventura divertida e colorida que celebra
+                        a imaginação e o valor da amizade.
+                    </p>
+                </article>
+                <p class="autor">
+                    Críticas demonstrativas: as classificações não correspondem
+                    a avaliações de filmes reais.
+                </p>
+            </section>
+            <aside class="agenda" id="agenda">
+                <p class="categoria">Para os cinéfilos</p>
+                <h2>Agenda de cinema</h2>
+                <ul>
+                    <li>
+                        <strong>Noite de clássicos</strong><br>
+                        Redescobre um filme que marcou a história do cinema.
+                    </li>
+                    <li>
+                        <strong>Festival de curtas-metragens</strong><br>
+                        Explora histórias originais contadas em poucos minutos.
+                    </li>
+                    <li>
+                        <strong>Maratona de animação</strong><br>
+                        Uma sugestão para partilhar cinema com toda a família.
+                    </li>
+                </ul>
+            </aside>
+        </div>
+        <section class="newsletter">
+            <h2>O teu próximo filme começa aqui.</h2>
+            <p>
+                Descobre novas histórias, acompanha as tendências
+                e mantém-te a par do mundo do cinema.
+            </p>
+            <button onclick="mostrarMensagem()">
+                Explorar o jornal
+            </button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; <span id="ano"></span> O Grande Plano</p>
+        <p>Jornal digital de cinema | Projeto demonstrativo</p>
+    </footer>
+    <script>
+        const hoje = new Date();
+
+        document.getElementById("data").textContent =
+            hoje.toLocaleDateString("pt-PT", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        document.getElementById("ano").textContent =
+            hoje.getFullYear();
+
+        function mostrarMensagem() {
+            alert("Bem-vindo ao O Grande Plano, o teu jornal de cinema!");
+        }
+    </script>
+</body>
+</html>
